@@ -8,7 +8,7 @@ import { profile } from "@/lib/profile";
 
 const title = "Abdul Wahab — Portfolio";
 const description =
-  "Portfolio of Abdul Wahab, a student and web developer building fast, clean and modern websites that look great on every screen.";
+  "Portfolio of Syed Abdul Wahab, a student and web developer open to job opportunities, building fast, clean and modern websites that look great on every screen.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -115,8 +115,12 @@ function Index() {
               </p>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 I design and build fast, clean and modern websites that feel as good on a phone
-                as they do on a big screen — with clear design, smooth motion and careful
-                attention to detail.
+                as they do on a big screen. I'm looking for a role where I can contribute to a
+                team, keep learning and grow as a developer.
+              </p>
+              <p className="mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-foreground">
+                <span aria-hidden="true" className="animate-ring size-2.5 rounded-full bg-primary" />
+                Open to job opportunities
               </p>
             </div>
 
