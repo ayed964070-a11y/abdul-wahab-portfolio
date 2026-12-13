@@ -17,7 +17,7 @@ export function SiteHeader() {
           aria-label="Abdul Wahab, home"
           className="rounded-full px-1 py-1 transition-transform duration-300 hover:scale-105 lg:-translate-y-1"
         >
-          <BrandName className="text-[1.75rem] md:text-[2rem] lg:text-[2.375rem]" />
+          <BrandName className="text-2xl lg:text-[2rem]" />
         </Link>
 
         <a

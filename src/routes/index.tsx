@@ -87,7 +87,11 @@ function Index() {
 
       <main>
         {/* Intro */}
-        <section className="relative flex min-h-svh items-center justify-center px-5 pb-20 pt-28 lg:pt-32">
+        <section className="relative flex min-h-svh flex-col items-center justify-center px-5 pb-20 pt-28 lg:pt-32">
+          <h1 className="animate-blur-in mb-10 flex items-center justify-center gap-3 font-display text-4xl font-semibold leading-none tracking-tight sm:gap-4 sm:text-6xl lg:mb-14 lg:text-7xl" style={{ animationDelay: "0.1s" }}>
+            <span className="shadow-soft rounded-xl bg-foreground px-3 py-1.5 text-background sm:rounded-2xl sm:px-5 sm:py-2.5">My</span>
+            <span className="text-primary">Portfolio</span>
+          </h1>
 
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
             <div className="animate-blur-in" style={{ animationDelay: "0.15s" }}>
@@ -95,18 +99,7 @@ function Index() {
             </div>
 
             <div className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
-              <h1 className="flex flex-col items-center font-display tracking-normal lg:items-start">
-                <span className="animate-rise flex items-center gap-4 font-sans text-sm font-semibold uppercase tracking-[0.5em] text-primary-deep sm:text-base" style={{ animationDelay: "0.3s" }}>
-                  <span aria-hidden="true" className="bg-sky-gradient h-px w-10 lg:hidden" />
-                  <span className="-mr-[0.5em] lg:mr-0">My</span>
-                  <span aria-hidden="true" className="animate-draw bg-sky-gradient h-px w-10 origin-left sm:w-16" style={{ animationDelay: "0.9s" }} />
-                </span>
-                <span className="animate-blur-in mt-4 text-6xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-8xl lg:text-[6.5rem]" style={{ animationDelay: "0.45s" }}>
-                  Portfolio
-                </span>
-              </h1>
-
-              <p className="animate-rise mt-8 text-sm font-medium text-muted-foreground sm:text-base" style={{ animationDelay: "0.7s" }}>
+              <p className="animate-rise text-sm font-medium text-muted-foreground sm:text-base" style={{ animationDelay: "0.7s" }}>
                 Hello, I'm
               </p>
               <p className="animate-rise mt-1 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-4xl" style={{ animationDelay: "0.8s" }}>
