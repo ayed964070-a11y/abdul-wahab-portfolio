@@ -198,6 +198,12 @@ body {
 @utility bg-page-wash {
   background-color: var(--background);
 }
+/* Heading ink: deep navy that melts into the sky blue. */
+@utility text-ink-gradient {
+  background-image: linear-gradient(115deg, var(--foreground) 15%, var(--primary-deep) 60%, var(--primary) 100%);
+  background-clip: text;
+  color: transparent;
+}
 @utility shadow-sky {
   box-shadow: var(--shadow-sky);
 }
