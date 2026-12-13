@@ -89,16 +89,13 @@ function Index() {
         <section className="relative flex min-h-svh items-center justify-center px-5 pb-20 pt-32">
           <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
             <h1 className="animate-rise flex flex-col items-center font-display tracking-normal lg:relative lg:-top-6" style={{ animationDelay: "0.25s" }}>
-              <span className="-mb-2 -rotate-6 pr-[3.2em] font-signature text-7xl font-normal leading-none text-name-light sm:-mb-4 sm:text-8xl lg:text-9xl">
-                My
+              <span className="flex items-center gap-4 font-sans text-sm font-semibold uppercase tracking-[0.5em] text-primary-deep sm:text-base">
+                <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
+                <span className="-mr-[0.5em]">My</span>
+                <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
               </span>
-              <span className="text-ink-gradient pb-2 text-6xl font-bold leading-[1.1] tracking-tight sm:text-8xl lg:text-9xl">
+              <span className="mt-5 text-6xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-8xl lg:text-9xl">
                 Portfolio
-              </span>
-              <span aria-hidden="true" className="mt-6 flex items-center gap-3">
-                <span className="bg-sky-gradient h-px w-12 sm:w-20" />
-                <span className="bg-sky-gradient size-1.5 rounded-full" />
-                <span className="bg-sky-gradient h-px w-12 sm:w-20" />
               </span>
             </h1>
 
