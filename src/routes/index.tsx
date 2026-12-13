@@ -95,13 +95,13 @@ function Index() {
               </span>
             </span>
             <span className="animate-blur-in relative pb-[0.14em]" style={{ animationDelay: "0.3s" }}>
-              <span className="text-sky-gradient">Portfolio</span>
+              <span className="text-ink-gradient">Portfolio</span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 300 14"
                 preserveAspectRatio="none"
                 fill="none"
-                className="animate-draw absolute inset-x-0 bottom-0 h-[0.13em] w-full origin-left text-primary-glow"
+                className="animate-draw absolute inset-x-0 bottom-0 h-[0.13em] w-full origin-left text-primary"
                 style={{ animationDelay: "1s" }}
               >
                 <path d="M3 9C70 2 190 1 297 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
