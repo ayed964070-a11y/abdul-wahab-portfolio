@@ -87,7 +87,7 @@ function Index() {
 
       <main>
         {/* Intro */}
-        <section className="relative flex min-h-svh flex-col items-center justify-center px-5 pb-20 pt-28 lg:pt-32">
+        <section className="relative flex min-h-svh flex-col items-center justify-center px-5 pb-20 pt-36 sm:pt-40 lg:pt-44">
           <h1 className="mb-10 flex items-center justify-center gap-2 font-display text-5xl font-extrabold leading-none tracking-tight sm:gap-4 sm:text-7xl lg:mb-14 lg:text-[5.5rem]">
             <span className="animate-rise" style={{ animationDelay: "0.1s" }}>
               <span className="shine bg-sky-gradient shadow-sky inline-block -rotate-6 rounded-[0.3em] px-[0.4em] pb-[0.1em] pt-[0.22em] font-signature text-[0.95em] font-normal leading-[0.8] tracking-normal text-primary-foreground">
