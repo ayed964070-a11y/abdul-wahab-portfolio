@@ -39,7 +39,7 @@ const badges: { label: string; href: string; shape: string; orbit: Orbit; Icon: 
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
-/** Where a badge sits `seconds` into its orbit: in front of the logo it grows, behind it shrinks and hides. */
+/** Where a badge sits `seconds` into its orbit: same size all the way round, in front of the logo or hidden behind it. */
 function place({ radius, tilt, turn, phase, period }: Orbit, seconds: number) {
   const angle = rad(phase) + (seconds / period) * Math.PI * 2;
   const along = radius * Math.cos(angle);
@@ -48,7 +48,7 @@ function place({ radius, tilt, turn, phase, period }: Orbit, seconds: number) {
   const x = along * Math.cos(rad(turn)) - across * Math.sin(rad(turn));
   const y = along * Math.sin(rad(turn)) + across * Math.cos(rad(turn));
   return {
-    transform: `translate(-50%, -50%) translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqw) scale(${(1 + depth * 0.18).toFixed(3)})`,
+    transform: `translate(-50%, -50%) translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqw)`,
     zIndex: depth >= 0 ? 30 : 10,
   };
 }
