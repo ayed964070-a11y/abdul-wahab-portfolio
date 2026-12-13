@@ -254,18 +254,9 @@ body {
 @utility animate-draw {
   animation: draw 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-/* Intro backdrop: fades to nothing at its lower edge so the next section starts clean. */
-@utility hero-backdrop {
-  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
-}
-/* Faint line grid that slides slowly behind the intro. */
-@utility hero-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--primary) 9%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 9%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
-  animation: grid-slide 24s linear infinite;
+/* Soft colour behind the logo that turns slowly around it. */
+@utility animate-orbit-glow {
+  animation: orbit-glow 18s linear infinite;
 }
 @utility animate-ring {
   animation: ring 2.4s ease-out infinite;
@@ -360,12 +351,9 @@ body {
     opacity: 1;
   }
 }
-@keyframes grid-slide {
-  from {
-    background-position: 0 0;
-  }
+@keyframes orbit-glow {
   to {
-    background-position: 64px 64px;
+    transform: rotate(360deg);
   }
 }
 @keyframes ring {
@@ -404,26 +392,4 @@ body {
 
 @utility contact-badge-shadow {
   box-shadow: 0 12px 30px -14px color-mix(in oklab, var(--foreground) 35%, transparent);
-}
-
-@utility orbit-badge {
-  --badge-travel-x: 16px;
-  --badge-travel-y: 12px;
-  @media (min-width: 640px) {
-    --badge-travel-x: 24px;
-    --badge-travel-y: 16px;
-  }
-  box-shadow: 0 12px 30px -14px color-mix(in oklab, var(--foreground) 35%, transparent);
-  animation: orbit-drift 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  transition: scale 0.3s ease;
-  will-change: translate;
-  &:hover { scale: 1.12; }
-}
-
-@keyframes orbit-drift {
-  0% { translate: 0 0; }
-  25% { translate: var(--badge-travel-x) calc(-1 * var(--badge-travel-y)); }
-  50% { translate: 0 0; }
-  75% { translate: calc(-1 * var(--badge-travel-x)) var(--badge-travel-y); }
-  100% { translate: 0 0; }
 }

@@ -88,16 +88,9 @@ function Index() {
       <main>
         {/* Intro */}
         <section className="relative flex min-h-svh items-center justify-center px-5 pb-20 pt-28 lg:pt-32">
-          {/* Slow drifting light behind the intro; fades out before the next section. */}
-          <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="animate-blob absolute -left-24 top-[12%] size-80 rounded-full bg-primary-glow/45 blur-3xl sm:size-[28rem]" />
-            <div className="animate-blob absolute -right-24 top-[38%] size-72 rounded-full bg-primary/20 blur-3xl sm:size-[26rem]" style={{ animationDelay: "-5s" }} />
-            <div className="animate-blob absolute bottom-[6%] left-[30%] size-64 rounded-full bg-name-light/30 blur-3xl sm:size-96" style={{ animationDelay: "-9s" }} />
-            <div className="hero-grid absolute inset-0" />
-          </div>
 
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-            <div className="animate-blur-in lg:scale-125" style={{ animationDelay: "0.15s" }}>
+            <div className="animate-blur-in" style={{ animationDelay: "0.15s" }}>
               <LogoOrbit />
             </div>
 
