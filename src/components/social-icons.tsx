@@ -38,11 +38,6 @@ export function WhatsappIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-const items = [
-  { label: "LinkedIn", href: profile.linkedin, Icon: LinkedinIcon },
-  { label: "WhatsApp", href: profile.whatsapp, Icon: WhatsappIcon },
-];
-
 /** Smaller, stationary versions of the intro's contact badges. */
 export function FooterContactLinks() {
   const links = [
@@ -63,37 +58,6 @@ export function FooterContactLinks() {
             className={cn("contact-badge-shadow grid size-10 place-items-center bg-card p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", shape)}
           >
             <Icon className={cn("size-full", color)} />
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Branded header badges share the same logos as the floating contact badges. */
-export function SocialLinks({ className, large = false, branded = false }: { className?: string; large?: boolean; branded?: boolean }) {
-  const links = branded
-    ? [...items, { label: "Gmail", href: `mailto:${profile.email}`, Icon: GmailIcon }]
-    : items;
-  return (
-    <ul className={cn("flex items-center gap-2", className)}>
-      {links.map(({ label, href, Icon }, i) => (
-        <li key={label}>
-          <a
-            href={href}
-            target={href.startsWith("mailto:") ? undefined : "_blank"}
-            rel="noopener noreferrer"
-            aria-label={label}
-            title={label}
-            style={{ animationDelay: `${i * 0.8}s` }}
-            className={cn(
-              "grid shrink-0 place-items-center rounded-full transition-transform duration-300 hover:-translate-y-1 hover:rotate-12 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-              "animate-ring bg-sky-gradient shadow-soft text-primary-foreground",
-              branded && "[&_svg_path]:fill-current",
-              large ? "size-12" : "size-9 sm:size-10",
-            )}
-          >
-            <Icon className={large ? "size-6" : branded ? "size-6" : "size-[1.05rem] sm:size-5"} />
           </a>
         </li>
       ))}

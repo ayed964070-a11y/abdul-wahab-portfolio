@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Header and floating contact badges share logo SVGs from the social-icons module; this keeps their brand artwork identical.
+- Orbiting, contact-section and footer contact badges share logo SVGs from the social-icons module; this keeps their brand artwork identical. The header shows no contact icons (owner removed them).
 - Contact badges circle the stationary logo on tilted orbits computed in `LogoOrbit` (`place()`), passing in front of it and hiding behind it at one constant size; the owner asked for badges that never grow or shrink.
 - Personal details (name, role, contact links) live in `src/lib/profile.ts`; components read from it. Why: one place to update when the owner sends real details.
 - The two-tone name with signature is `BrandName` (`src/components/brand-name.tsx`), sized by the parent's font-size. Why: header, intro and footer must stay identical.
