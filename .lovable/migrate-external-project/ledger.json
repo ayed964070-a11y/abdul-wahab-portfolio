@@ -1,0 +1,5 @@
+[
+  {"capability": "code", "source": "github: syed964033-lang/abdul-wahab-portfolio (same Lovable TanStack template)", "outcome": "copied verbatim", "status": "verified", "next_action": ""},
+  {"capability": "logo image (src/assets/logo.png.asset.json)", "source": "CDN asset owned by another Lovable project; bytes not in repository", "outcome": "stand-in rendered from favicon.svg; LogoOrbit component is not used on any page", "status": "accepted", "next_action": "replace with the original logo.png if LogoOrbit is ever shown"},
+  {"capability": "schema, records, auth, storage, providers, endpoints, schedules, secrets", "source": "none detected", "outcome": "not applicable", "status": "verified", "next_action": ""}
+]
