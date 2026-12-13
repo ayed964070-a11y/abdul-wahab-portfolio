@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Code2, Gauge, GraduationCap, Lightbulb, Mail, Smartphone, Sparkles, Target } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Gauge, GraduationCap, Lightbulb, Mail, Smartphone, Sparkles, Target } from "lucide-react";
 import { BrandName } from "@/components/brand-name";
 import { LogoOrbit } from "@/components/logo-orbit";
 import { Reveal } from "@/components/reveal";
@@ -98,6 +99,7 @@ const projects = [
 ];
 
 function Index() {
+  const [aboutOpen, setAboutOpen] = useState(false);
   return (
     <div className="relative isolate min-h-screen overflow-x-clip bg-background text-foreground">
       <div aria-hidden="true" className="bg-page-wash pointer-events-none fixed inset-0 -z-10" />
@@ -177,21 +179,53 @@ function Index() {
         <section id="about" className="scroll-mt-28 px-5 py-20 sm:py-28">
           <div className="mx-auto max-w-6xl">
             <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
-              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.3em] text-primary-deep">
-                <span aria-hidden="true" className="bg-sky-gradient h-px w-8" />
-                <span className="-mr-[0.3em]">About me</span>
-                <span aria-hidden="true" className="bg-sky-gradient h-px w-8" />
+              <p className="flex items-center gap-4 sm:gap-5">
+                <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
+                <span className="font-signature text-6xl leading-none text-primary-deep sm:text-7xl">
+                  About me
+                </span>
+                <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
               </p>
-              <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">
-                Curious by nature, <span className="text-primary-deep">developer</span> by choice.
+              <h2 className="mt-6 font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
+                <span className="text-ink-gradient">Curious by nature,</span>{" "}
+                <span className="relative inline-block pb-[0.12em] text-primary-deep">
+                  developer
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 300 14"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    className="absolute inset-x-0 bottom-0 h-[0.13em] w-full text-primary"
+                  >
+                    <path d="M3 9C70 2 190 1 297 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                  </svg>
+                </span>{" "}
+                <span className="text-ink-gradient">by choice.</span>
               </h2>
-              <p className="mt-5 text-muted-foreground sm:text-lg">
-                I'm {profile.signature} {profile.firstName} {profile.lastName}, a student and web developer who enjoys turning
-                ideas into websites people love to use. Here is what drives me, how I got here and
-                where I'm heading.
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl sm:leading-relaxed">
+                I'm{" "}
+                <span className="font-semibold text-foreground">
+                  {profile.signature} {profile.firstName} {profile.lastName}
+                </span>
+                , a student and web developer who enjoys turning ideas into websites people love
+                to use. Here is what drives me, how I got here and where I'm heading.
               </p>
+              <button
+                type="button"
+                aria-expanded={aboutOpen}
+                aria-controls="about-details"
+                onClick={() => setAboutOpen((open) => !open)}
+                className="group shine bg-sky-gradient shadow-sky mt-9 inline-flex h-14 items-center gap-4 rounded-full pl-8 pr-2 font-display font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep"
+              >
+                {aboutOpen ? "Hide about me" : "View about me"}
+                <span className="grid size-10 place-items-center rounded-full bg-background text-primary-deep transition-transform duration-300 group-hover:translate-x-0.5">
+                  <ArrowRight className={`size-5 transition-transform duration-300 ${aboutOpen ? "-rotate-90" : "rotate-90"}`} />
+                </span>
+              </button>
             </Reveal>
 
+            {aboutOpen && (
+            <div id="about-details" className="animate-rise">
             <ol className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-border">
               {story.map(({ Icon, title: name, text }, i) => (
                 <li key={name} className="lg:px-10 lg:first:pl-0 lg:last:pr-0">
@@ -226,6 +260,8 @@ function Index() {
                 ))}
               </ul>
             </Reveal>
+            </div>
+            )}
           </div>
         </section>
 
