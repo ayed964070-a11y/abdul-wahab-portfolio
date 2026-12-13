@@ -192,23 +192,19 @@ function Index() {
               </p>
             </Reveal>
 
-            <ol className="mt-14 grid gap-5 lg:grid-cols-3">
+            <ol className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-border">
               {story.map(({ Icon, title: name, text }, i) => (
-                <li key={name}>
-                  <Reveal delay={i * 120} className="h-full">
-                    <article className="group shadow-soft relative h-full overflow-hidden rounded-3xl border border-border bg-card p-7 transition duration-300 hover:-translate-y-2 hover:shadow-sky sm:p-8">
-                      <span aria-hidden="true" className="bg-sky-gradient absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
-                      <div className="flex items-center justify-between">
-                        <span className="bg-sky-gradient grid size-12 place-items-center rounded-2xl text-primary-foreground transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
-                          <Icon className="size-6" />
-                        </span>
-                        <span aria-hidden="true" className="font-display text-5xl font-extrabold leading-none text-primary-glow/60">
-                          0{i + 1}
-                        </span>
-                      </div>
-                      <h3 className="mt-6 font-display text-xl font-bold">{name}</h3>
-                      <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
-                    </article>
+                <li key={name} className="lg:px-10 lg:first:pl-0 lg:last:pr-0">
+                  <Reveal delay={i * 120} className="group flex flex-col items-center text-center lg:items-start lg:text-left">
+                    <div className="flex items-center gap-4">
+                      <span className="font-display text-sm font-bold tracking-[0.2em] text-primary-deep">
+                        0{i + 1}
+                      </span>
+                      <span aria-hidden="true" className="bg-sky-gradient h-px w-10 origin-left transition-transform duration-500 group-hover:scale-x-150" />
+                      <Icon aria-hidden="true" className="size-6 text-primary transition-transform duration-300 group-hover:scale-110" />
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-bold sm:text-2xl">{name}</h3>
+                    <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{text}</p>
                   </Reveal>
                 </li>
               ))}
