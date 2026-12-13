@@ -87,27 +87,7 @@ function Index() {
 
       <main>
         {/* Intro */}
-        <section className="relative flex min-h-svh flex-col items-center justify-center px-5 pb-20 pt-36 sm:pt-40 lg:pt-44">
-          <h1 className="mb-10 flex items-center justify-center gap-2 font-display text-5xl font-extrabold leading-none tracking-tight sm:gap-4 sm:text-7xl lg:mb-14 lg:text-[5.5rem]">
-            <span className="animate-rise" style={{ animationDelay: "0.1s" }}>
-              <span className="shine bg-sky-gradient shadow-sky inline-block -rotate-6 rounded-[0.3em] px-[0.4em] pb-[0.1em] pt-[0.22em] font-signature text-[0.95em] font-normal leading-[0.8] tracking-normal text-primary-foreground">
-                My
-              </span>
-            </span>
-            <span className="animate-blur-in relative pb-[0.14em]" style={{ animationDelay: "0.3s" }}>
-              <span className="text-ink-gradient">Portfolio</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 300 14"
-                preserveAspectRatio="none"
-                fill="none"
-                className="animate-draw absolute inset-x-0 bottom-0 h-[0.13em] w-full origin-left text-primary"
-                style={{ animationDelay: "1s" }}
-              >
-                <path d="M3 9C70 2 190 1 297 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              </svg>
-            </span>
-          </h1>
+        <section className="relative flex min-h-svh flex-col items-center justify-center px-5 pb-20 pt-32 lg:pt-36">
 
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
             <div className="animate-blur-in" style={{ animationDelay: "0.15s" }}>
@@ -115,6 +95,26 @@ function Index() {
             </div>
 
             <div className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
+              <h1 className="mb-9 flex items-center justify-center gap-2 font-display text-5xl font-extrabold leading-none tracking-tight sm:gap-4 sm:text-7xl lg:mb-10 lg:justify-start lg:text-6xl xl:text-7xl">
+                <span className="animate-rise" style={{ animationDelay: "0.1s" }}>
+                  <span className="shine bg-sky-gradient shadow-sky inline-block -rotate-6 rounded-[0.3em] px-[0.4em] pb-[0.1em] pt-[0.22em] font-signature text-[0.95em] font-normal leading-[0.8] tracking-normal text-primary-foreground">
+                    My
+                  </span>
+                </span>
+                <span className="animate-blur-in relative pb-[0.14em]" style={{ animationDelay: "0.3s" }}>
+                  <span className="text-ink-gradient">Portfolio</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 300 14"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    className="animate-draw absolute inset-x-0 bottom-0 h-[0.13em] w-full origin-left text-primary"
+                    style={{ animationDelay: "1s" }}
+                  >
+                    <path d="M3 9C70 2 190 1 297 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                  </svg>
+                </span>
+              </h1>
               <p className="animate-rise text-sm font-medium text-muted-foreground sm:text-base" style={{ animationDelay: "0.7s" }}>
                 Hello, I'm
               </p>
