@@ -36,3 +36,4 @@ use the editor.
 - The two-tone name with signature is `BrandName` (`src/components/brand-name.tsx`), sized by the parent's font-size. Why: header, intro and footer must stay identical.
 - Colors, gradients, shadows and animations are tokens/utilities in `src/styles.css`; no hard-coded color classes in components.
 - Any video or large media is a CDN asset (`*.asset.json` pointer); the binary never goes in the repo. Why: large binaries block commits.
+- The intro section is logo (`LogoOrbit`) left and text right on desktop, stacked on mobile; its moving backdrop is the `hero-backdrop`/`hero-grid` utilities and must fade out before the About section. Why: the owner asked for motion only in the intro.

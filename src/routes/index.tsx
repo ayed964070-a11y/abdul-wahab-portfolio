@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Code2, Gauge, Mail, Smartphone, Sparkles } from "lucide-react";
 import { BrandName } from "@/components/brand-name";
+import { LogoOrbit } from "@/components/logo-orbit";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 import { FooterContactLinks, LinkedinIcon, WhatsappIcon } from "@/components/social-icons";
@@ -86,60 +87,68 @@ function Index() {
 
       <main>
         {/* Intro */}
-        <section className="relative flex min-h-svh items-center justify-center px-5 pb-20 pt-32">
-          <div className="relative mx-auto flex max-w-5xl flex-col items-center text-center">
-            <h1 className="animate-rise flex flex-col items-center font-display tracking-normal lg:relative lg:-top-6" style={{ animationDelay: "0.25s" }}>
-              <span className="flex items-center gap-4 font-sans text-sm font-semibold uppercase tracking-[0.5em] text-primary-deep sm:text-base">
-                <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
-                <span className="-mr-[0.5em]">My</span>
-                <span aria-hidden="true" className="bg-sky-gradient h-px w-10 sm:w-16" />
-              </span>
-              <span className="mt-5 text-6xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-8xl lg:text-9xl">
-                Portfolio
-              </span>
-            </h1>
+        <section className="relative flex min-h-svh items-center justify-center px-5 pb-20 pt-28 lg:pt-32">
+          {/* Slow drifting light behind the intro; fades out before the next section. */}
+          <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div className="animate-blob absolute -left-24 top-[12%] size-80 rounded-full bg-primary-glow/45 blur-3xl sm:size-[28rem]" />
+            <div className="animate-blob absolute -right-24 top-[38%] size-72 rounded-full bg-primary/20 blur-3xl sm:size-[26rem]" style={{ animationDelay: "-5s" }} />
+            <div className="animate-blob absolute bottom-[6%] left-[30%] size-64 rounded-full bg-name-light/30 blur-3xl sm:size-96" style={{ animationDelay: "-9s" }} />
+            <div className="hero-grid absolute inset-0" />
+          </div>
 
-            <div
-              className="animate-rise mt-10 flex flex-col items-center"
-              style={{ animationDelay: "0.45s" }}
-            >
-              <span aria-hidden="true" className="bg-sky-gradient h-10 w-px" />
-              <p className="mt-6 text-sm font-medium text-muted-foreground sm:text-base">
+          <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+            <div className="animate-blur-in lg:scale-125" style={{ animationDelay: "0.15s" }}>
+              <LogoOrbit />
+            </div>
+
+            <div className="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
+              <h1 className="flex flex-col items-center font-display tracking-normal lg:items-start">
+                <span className="animate-rise flex items-center gap-4 font-sans text-sm font-semibold uppercase tracking-[0.5em] text-primary-deep sm:text-base" style={{ animationDelay: "0.3s" }}>
+                  <span aria-hidden="true" className="bg-sky-gradient h-px w-10 lg:hidden" />
+                  <span className="-mr-[0.5em] lg:mr-0">My</span>
+                  <span aria-hidden="true" className="animate-draw bg-sky-gradient h-px w-10 origin-left sm:w-16" style={{ animationDelay: "0.9s" }} />
+                </span>
+                <span className="animate-blur-in mt-4 text-6xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-8xl lg:text-[6.5rem]" style={{ animationDelay: "0.45s" }}>
+                  Portfolio
+                </span>
+              </h1>
+
+              <p className="animate-rise mt-8 text-sm font-medium text-muted-foreground sm:text-base" style={{ animationDelay: "0.7s" }}>
                 Hello, I'm
               </p>
-              <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <p className="animate-rise mt-1 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-4xl" style={{ animationDelay: "0.8s" }}>
                 {profile.signature} {profile.firstName} {profile.lastName}
               </p>
-              <p className="mt-4 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary-deep sm:text-sm">
+              <p className="animate-rise mt-4 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary-deep sm:text-sm" style={{ animationDelay: "0.95s" }}>
                 {profile.role}
               </p>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg" style={{ animationDelay: "1.1s" }}>
                 I design and build fast, clean and modern websites that feel as good on a phone
                 as they do on a big screen. I'm looking for a role where I can contribute to a
                 team, keep learning and grow as a developer.
               </p>
-              <p className="mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-foreground">
+              <p className="animate-rise mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-foreground" style={{ animationDelay: "1.25s" }}>
                 <span aria-hidden="true" className="animate-ring size-2.5 rounded-full bg-primary" />
                 Open to job opportunities
               </p>
-            </div>
 
-            <div
-              className="animate-rise mt-9 flex flex-wrap items-center justify-center gap-3"
-              style={{ animationDelay: "0.6s" }}
-            >
-              <a
-                href="#contact"
-                className="shine bg-sky-gradient shadow-sky inline-flex h-12 items-center gap-2 rounded-full px-7 font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-1"
+              <div
+                className="animate-rise mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+                style={{ animationDelay: "1.4s" }}
               >
-                Contact me <ArrowUpRight className="size-4" />
-              </a>
-              <a
-                href="#work"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-background px-7 font-semibold text-foreground transition duration-300 hover:-translate-y-1 hover:border-primary hover:text-primary-deep"
-              >
-                See my work <ArrowDown className="size-4" />
-              </a>
+                <a
+                  href="#contact"
+                  className="shine bg-sky-gradient shadow-sky inline-flex h-12 items-center gap-2 rounded-full px-7 font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-1"
+                >
+                  Contact me <ArrowUpRight className="size-4" />
+                </a>
+                <a
+                  href="#work"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-background px-7 font-semibold text-foreground transition duration-300 hover:-translate-y-1 hover:border-primary hover:text-primary-deep"
+                >
+                  See my work <ArrowDown className="size-4" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
