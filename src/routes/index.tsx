@@ -87,7 +87,7 @@ function Index() {
 
       <main>
         {/* Intro */}
-        <section className="relative flex min-h-svh flex-col items-center justify-center px-5 pb-20 pt-32 lg:pt-36">
+        <section className="relative flex min-h-svh flex-col items-center px-5 pb-20 pt-[4.5rem] sm:pt-24 lg:justify-center lg:pt-28">
 
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
             <div className="animate-blur-in" style={{ animationDelay: "0.15s" }}>
