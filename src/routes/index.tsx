@@ -99,13 +99,26 @@ function Index() {
               </span>
             </h1>
 
-            <p
-              className="animate-rise mt-10 max-w-xl text-base text-muted-foreground sm:text-lg"
+            <div
+              className="animate-rise mt-10 flex flex-col items-center"
               style={{ animationDelay: "0.45s" }}
             >
-              I design and build fast, clean and modern websites that feel as good on a phone as
-              they do on a big screen.
-            </p>
+              <span aria-hidden="true" className="bg-sky-gradient h-10 w-px" />
+              <p className="mt-6 text-sm font-medium text-muted-foreground sm:text-base">
+                Hello, I'm
+              </p>
+              <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                {profile.signature} {profile.firstName} {profile.lastName}
+              </p>
+              <p className="mt-4 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary-deep sm:text-sm">
+                {profile.role}
+              </p>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                I design and build fast, clean and modern websites that feel as good on a phone
+                as they do on a big screen — with clear design, smooth motion and careful
+                attention to detail.
+              </p>
+            </div>
 
             <div
               className="animate-rise mt-9 flex flex-wrap items-center justify-center gap-3"
