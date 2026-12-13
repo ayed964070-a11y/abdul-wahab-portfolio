@@ -191,6 +191,12 @@ body {
 @utility bg-sky-gradient {
   background-image: var(--gradient-sky);
 }
+/* Lettering filled with the sky gradient. */
+@utility text-sky-gradient {
+  background-image: var(--gradient-sky);
+  background-clip: text;
+  color: transparent;
+}
 @utility bg-soft-gradient {
   background-image: var(--gradient-soft);
 }
