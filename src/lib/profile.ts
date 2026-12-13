@@ -6,7 +6,6 @@ export const profile = {
   // Text written as the signature across the name.
   signature: "Syed",
   linkedin: "https://www.linkedin.com/in/syed-abdul-wahab-328b32330",
-  github: "https://github.com/syed964033-lang",
   whatsapp: "https://wa.me/919640329000",
   email: "syedabdulwahabx@gmail.com",
 };

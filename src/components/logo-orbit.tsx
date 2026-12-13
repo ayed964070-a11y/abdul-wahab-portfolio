@@ -6,7 +6,7 @@ import { GithubIcon, GmailIcon, LinkedinIcon, WhatsappIcon } from "@/components/
 /** One tilted orbit per badge. Lengths are in % of the stage width (cqw). */
 type Orbit = { radius: number; tilt: number; turn: number; phase: number; period: number };
 
-const badges: { label: string; href: string; shape: string; orbit: Orbit; Icon: () => React.JSX.Element }[] = [
+const badges: { label: string; href?: string; shape: string; orbit: Orbit; Icon: () => React.JSX.Element }[] = [
   {
     label: "Email",
     href: `mailto:${profile.email}`,
@@ -29,8 +29,8 @@ const badges: { label: string; href: string; shape: string; orbit: Orbit; Icon: 
     Icon: () => <LinkedinIcon className="size-full text-[var(--brand-linkedin)]" />,
   },
   {
+    // Shown only; not a link until the owner sends his GitHub address.
     label: "GitHub",
-    href: profile.github,
     shape: "rounded-[26%]",
     orbit: { radius: 36, tilt: 60, turn: -75, phase: 20, period: 32 },
     Icon: () => <GithubIcon className="size-full text-foreground" />,
@@ -55,7 +55,7 @@ function place({ radius, tilt, turn, phase, period }: Orbit, seconds: number) {
 
 /** The logo stands still while the contact badges circle it on tilted orbits, passing in front and behind. */
 export function LogoOrbit() {
-  const refs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const refs = useRef<(HTMLElement | null)[]>([]);
   const paused = useRef(false);
 
   useEffect(() => {
@@ -105,22 +105,31 @@ export function LogoOrbit() {
           className="size-[66%] rounded-full object-cover"
         />
       </div>
-      {badges.map(({ label, href, shape, orbit, Icon }, i) => (
-        <a
-          key={label}
-          ref={(el) => {
+      {badges.map(({ label, href, shape, orbit, Icon }, i) => {
+        const shared = {
+          ref: (el: HTMLElement | null) => {
             refs.current[i] = el;
-          }}
-          href={href}
-          target={href.startsWith("mailto:") ? undefined : "_blank"}
-          rel="noopener noreferrer"
-          aria-label={label}
-          className={`contact-badge-shadow absolute left-1/2 top-1/2 grid size-[19%] place-items-center bg-card p-[4.5%] will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${shape}`}
-          style={place(orbit, 0)}
-        >
-          <Icon />
-        </a>
-      ))}
+          },
+          className: `contact-badge-shadow absolute left-1/2 top-1/2 grid size-[19%] place-items-center bg-card p-[4.5%] will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${shape}`,
+          style: place(orbit, 0),
+        };
+        return href ? (
+          <a
+            key={label}
+            {...shared}
+            href={href}
+            target={href.startsWith("mailto:") ? undefined : "_blank"}
+            rel="noopener noreferrer"
+            aria-label={label}
+          >
+            <Icon />
+          </a>
+        ) : (
+          <span key={label} {...shared} role="img" aria-label={label}>
+            <Icon />
+          </span>
+        );
+      })}
     </div>
   );
 }
