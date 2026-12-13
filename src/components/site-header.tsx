@@ -20,8 +20,9 @@ export function SiteHeader() {
           <BrandName className="text-2xl lg:text-[2rem]" />
         </Link>
 
-        <a
-          href="#contact"
+        <Link
+          to="/"
+          hash="contact"
           aria-label="Contact me"
           className="shine bg-sky-gradient shadow-soft group hidden h-11 shrink-0 items-center gap-2 justify-self-end rounded-full px-6 text-[0.95rem] md:inline-flex font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
@@ -29,7 +30,7 @@ export function SiteHeader() {
             Contact me
           </span>
           <Send className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
+        </Link>
       </nav>
     </header>
   );

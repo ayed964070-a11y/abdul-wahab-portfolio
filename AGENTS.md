@@ -37,3 +37,4 @@ use the editor.
 - Colors, gradients, shadows and animations are tokens/utilities in `src/styles.css`; no hard-coded color classes in components.
 - Any video or large media is a CDN asset (`*.asset.json` pointer); the binary never goes in the repo. Why: large binaries block commits.
 - The intro section is logo (`LogoOrbit`) left and text right on desktop, stacked on mobile, on the plain page background. Why: the owner rejected a moving backdrop behind the intro.
+- The header and `SiteFooter` are shared by every page; header/CTA links to home sections use `<Link to="/" hash="…">`, not `href="#…"`. Why: anchors must work from the About page too.

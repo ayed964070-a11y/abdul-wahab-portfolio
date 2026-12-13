@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Gauge, GraduationCap, Lightbulb, Mail, Smartphone, Sparkles, Target } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Gauge, Mail, Smartphone, Sparkles } from "lucide-react";
 import { BrandName } from "@/components/brand-name";
 import { LogoOrbit } from "@/components/logo-orbit";
 import { Reveal } from "@/components/reveal";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { FooterContactLinks, LinkedinIcon, WhatsappIcon } from "@/components/social-icons";
+import { LinkedinIcon, WhatsappIcon } from "@/components/social-icons";
 import { profile } from "@/lib/profile";
 
 const title = "Abdul Wahab — Portfolio";
@@ -27,35 +27,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const skills = [
-  "HTML & CSS",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Tailwind CSS",
-  "Node.js",
-  "Responsive design",
-  "UI animation",
-];
-
-const story = [
-  {
-    Icon: Lightbulb,
-    title: "Why software development",
-    text: "I have always been curious about how websites and apps work behind the screen. Writing a few lines of code and watching them become something real that people can use is what pulled me in, and that excitement has only grown with every project.",
-  },
-  {
-    Icon: GraduationCap,
-    title: "My learning journey",
-    text: "I started with the basics of HTML and CSS, then moved on to JavaScript, React and TypeScript. I learn best by building: each project teaches me something new, from planning a layout to fixing bugs and making pages fast and easy to use on any device.",
-  },
-  {
-    Icon: Target,
-    title: "The developer I aim to be",
-    text: "I want to become a dependable full-stack developer who writes clean, well-organised code and builds products that solve real problems. I aim to work well in a team, keep learning every day and take ownership of the work I deliver.",
-  },
-];
 
 const services = [
   {
@@ -99,7 +70,6 @@ const projects = [
 ];
 
 function Index() {
-  const [aboutOpen, setAboutOpen] = useState(false);
   return (
     <div className="relative isolate min-h-screen overflow-x-clip bg-background text-foreground">
       <div aria-hidden="true" className="bg-page-wash pointer-events-none fixed inset-0 -z-10" />
@@ -210,58 +180,16 @@ function Index() {
                 , a student and web developer who enjoys turning ideas into websites people love
                 to use. Here is what drives me, how I got here and where I'm heading.
               </p>
-              <button
-                type="button"
-                aria-expanded={aboutOpen}
-                aria-controls="about-details"
-                onClick={() => setAboutOpen((open) => !open)}
+              <Link
+                to="/about"
                 className="group shine bg-sky-gradient shadow-sky mt-9 inline-flex h-14 items-center gap-4 rounded-full pl-8 pr-2 font-display font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep"
               >
-                {aboutOpen ? "Hide about me" : "View about me"}
-                <span className="grid size-10 place-items-center rounded-full bg-background text-primary-deep transition-transform duration-300 group-hover:translate-x-0.5">
-                  <ArrowRight className={`size-5 transition-transform duration-300 ${aboutOpen ? "-rotate-90" : "rotate-90"}`} />
+                View about me
+                <span className="grid size-10 place-items-center rounded-full bg-background text-primary-deep transition-transform duration-300 group-hover:translate-x-1">
+                  <ArrowRight className="size-5" />
                 </span>
-              </button>
+              </Link>
             </Reveal>
-
-            {aboutOpen && (
-            <div id="about-details" className="animate-rise">
-            <ol className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-border">
-              {story.map(({ Icon, title: name, text }, i) => (
-                <li key={name} className="lg:px-10 lg:first:pl-0 lg:last:pr-0">
-                  <Reveal delay={i * 120} className="group flex flex-col items-center text-center lg:items-start lg:text-left">
-                    <div className="flex items-center gap-4">
-                      <span className="font-display text-sm font-bold tracking-[0.2em] text-primary-deep">
-                        0{i + 1}
-                      </span>
-                      <span aria-hidden="true" className="bg-sky-gradient h-px w-10 origin-left transition-transform duration-500 group-hover:scale-x-150" />
-                      <Icon aria-hidden="true" className="size-6 text-primary transition-transform duration-300 group-hover:scale-110" />
-                    </div>
-                    <h3 className="mt-5 font-display text-xl font-bold sm:text-2xl">{name}</h3>
-                    <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{text}</p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-
-            <Reveal delay={150} className="mt-14 flex flex-col items-center">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">
-                What I work with
-              </p>
-              <ul className="mt-6 flex max-w-3xl flex-wrap justify-center gap-3">
-                {skills.map((skill, i) => (
-                  <li
-                    key={skill}
-                    className="animate-float shadow-soft rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold"
-                    style={{ animationDelay: `${i * -0.7}s` }}
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            </div>
-            )}
           </div>
         </section>
 
@@ -377,16 +305,7 @@ function Index() {
         </section>
       </main>
 
-      <footer className="relative isolate -mt-20 px-5 pb-8 pt-10 sm:-mt-28 sm:pt-12">
-        <div aria-hidden="true" className="foot-veil pointer-events-none absolute inset-x-0 bottom-0 -z-10" />
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-3 text-center">
-          <BrandName className="text-2xl sm:text-3xl" />
-          <FooterContactLinks />
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Abdul Wahab. All rights reserved.
-          </p>
-        </div>
-      </footer>
+<SiteFooter className="-mt-20 sm:-mt-28" />
     </div>
   );
 }
