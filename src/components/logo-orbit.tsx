@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import logo from "@/assets/wahab-logo.png.asset.json";
 import { profile } from "@/lib/profile";
-import { GmailIcon, LinkedinIcon, WhatsappIcon } from "@/components/social-icons";
+import { GithubIcon, GmailIcon, LinkedinIcon, WhatsappIcon } from "@/components/social-icons";
 
 /** One tilted orbit per badge. Lengths are in % of the stage width (cqw). */
 type Orbit = { radius: number; tilt: number; turn: number; phase: number; period: number };
@@ -27,6 +27,13 @@ const badges: { label: string; href: string; shape: string; orbit: Orbit; Icon: 
     shape: "rounded-[30%]",
     orbit: { radius: 34, tilt: 66, turn: 82, phase: 95, period: 28 },
     Icon: () => <LinkedinIcon className="size-full text-[var(--brand-linkedin)]" />,
+  },
+  {
+    label: "GitHub",
+    href: profile.github,
+    shape: "rounded-[26%]",
+    orbit: { radius: 36, tilt: 60, turn: -75, phase: 20, period: 32 },
+    Icon: () => <GithubIcon className="size-full text-foreground" />,
   },
 ];
 
