@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Code2, Gauge, Mail, Smartphone, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Code2, Gauge, GraduationCap, Lightbulb, Mail, Smartphone, Sparkles, Target } from "lucide-react";
 import { BrandName } from "@/components/brand-name";
 import { LogoOrbit } from "@/components/logo-orbit";
 import { Reveal } from "@/components/reveal";
@@ -36,6 +36,24 @@ const skills = [
   "Node.js",
   "Responsive design",
   "UI animation",
+];
+
+const story = [
+  {
+    Icon: Lightbulb,
+    title: "Why software development",
+    text: "I have always been curious about how websites and apps work behind the screen. Writing a few lines of code and watching them become something real that people can use is what pulled me in, and that excitement has only grown with every project.",
+  },
+  {
+    Icon: GraduationCap,
+    title: "My learning journey",
+    text: "I started with the basics of HTML and CSS, then moved on to JavaScript, React and TypeScript. I learn best by building: each project teaches me something new, from planning a layout to fixing bugs and making pages fast and easy to use on any device.",
+  },
+  {
+    Icon: Target,
+    title: "The developer I aim to be",
+    text: "I want to become a dependable full-stack developer who writes clean, well-organised code and builds products that solve real problems. I aim to work well in a team, keep learning every day and take ownership of the work I deliver.",
+  },
 ];
 
 const services = [
@@ -157,22 +175,50 @@ function Index() {
 
         {/* About */}
         <section id="about" className="scroll-mt-28 px-5 py-20 sm:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center">
-            <Reveal>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">
-                About me
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
+              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.3em] text-primary-deep">
+                <span aria-hidden="true" className="bg-sky-gradient h-px w-8" />
+                <span className="-mr-[0.3em]">About me</span>
+                <span aria-hidden="true" className="bg-sky-gradient h-px w-8" />
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
-                Simple ideas, built with care.
+              <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+                Curious by nature, <span className="text-primary-deep">developer</span> by choice.
               </h2>
               <p className="mt-5 text-muted-foreground sm:text-lg">
-                I'm Abdul Wahab, a student and web developer who enjoys turning ideas into websites people love
-                to use. I focus on clear design, smooth motion and details that make a site feel
-                professional.
+                I'm {profile.signature} {profile.firstName} {profile.lastName}, a student and web developer who enjoys turning
+                ideas into websites people love to use. Here is what drives me, how I got here and
+                where I'm heading.
               </p>
             </Reveal>
-            <Reveal delay={150}>
-              <ul className="flex flex-wrap gap-3">
+
+            <ol className="mt-14 grid gap-5 lg:grid-cols-3">
+              {story.map(({ Icon, title: name, text }, i) => (
+                <li key={name}>
+                  <Reveal delay={i * 120} className="h-full">
+                    <article className="group shadow-soft relative h-full overflow-hidden rounded-3xl border border-border bg-card p-7 transition duration-300 hover:-translate-y-2 hover:shadow-sky sm:p-8">
+                      <span aria-hidden="true" className="bg-sky-gradient absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
+                      <div className="flex items-center justify-between">
+                        <span className="bg-sky-gradient grid size-12 place-items-center rounded-2xl text-primary-foreground transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+                          <Icon className="size-6" />
+                        </span>
+                        <span aria-hidden="true" className="font-display text-5xl font-extrabold leading-none text-primary-glow/60">
+                          0{i + 1}
+                        </span>
+                      </div>
+                      <h3 className="mt-6 font-display text-xl font-bold">{name}</h3>
+                      <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
+                    </article>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+
+            <Reveal delay={150} className="mt-14 flex flex-col items-center">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-deep">
+                What I work with
+              </p>
+              <ul className="mt-6 flex max-w-3xl flex-wrap justify-center gap-3">
                 {skills.map((skill, i) => (
                   <li
                     key={skill}
